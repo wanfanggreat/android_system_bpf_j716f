@@ -330,7 +330,10 @@ const FILE_ARR: &[BpfFileDesc] = &[
     },
     BpfFileDesc {
         filename: "/system/etc/bpf/bpfRingbufProg.bpf",
-        critical: true,
+        // p11_pro_plus uses a 4.19 kernel without BPF ring buffer support;
+        // this self-test program cannot load there. Keep it non-critical so
+        // bpfloader continues instead of panic-aborting the boot.
+        critical: false,
         skip_on_user: true,
         maps: &[MapDesc::new(GID_ROOT, PERM_GRW, "test_ringbuf")],
         progs: &[ProgDesc::new(GID_ROOT, "skfilter_ringbuf_test")],
